@@ -1,7 +1,7 @@
 {
  "season": "26/27 · 1a volta",
- "updated": "2026-11-28T20:04:12Z",
- "updatedBy": "Admin",
+ "updated": "2026-11-29T01:42:17Z",
+ "updatedBy": "Bot de resultados",
  "players": [
   "ADRIÀ",
   "ALEIX",
@@ -3384,7 +3384,7 @@
     {
      "home": "RMA",
      "away": "ALA",
-     "result": null,
+     "result": "1-2",
      "date": "2026-11-28T20:00:00Z"
     },
     {
