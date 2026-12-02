@@ -29,7 +29,7 @@ window.LIGA = (() => {
       const played = j.matches.filter((m) => parseScore(m.result)).length;
       const postponed = j.matches.filter((m) => !parseScore(m.result) && HALTED.includes(m.status)).length;
       // un partido aplazado o suspendido no impide cerrar la jornada; si se juega luego, sus puntos se suman igual
-      const complete = played > 0 && played + postponed === j.matches.length;
+      const complete = !j.adelantada && played > 0 && played + postponed === j.matches.length; // una jornada adelantada (solo algunos partidos) no se cierra
       const dates = j.matches.map((m) => m.date).filter(Boolean).sort();
       const rows = {};
       for (const p of players) {
@@ -53,7 +53,7 @@ window.LIGA = (() => {
       const winners = complete && max > 0 ? players.filter((p) => rows[p].pts === max) : [];
       const min = Math.min(...players.map((p) => rows[p].pts));
       const losers = complete ? players.filter((p) => rows[p].pts === min) : [];
-      return { n: j.n, j, played, postponed, complete, started: played > 0, rows, max, winners, losers, firstDate: dates[0] || null };
+      return { n: j.n, j, early: !!j.adelantada, played, postponed, complete, started: played > 0, rows, max, winners, losers, firstDate: dates[0] || null };
     });
 
     const active = js.filter((x) => x.started);

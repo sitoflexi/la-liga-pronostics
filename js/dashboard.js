@@ -40,7 +40,7 @@
   function renderTiles(data) {
     const t = S.table, lead = t[0], second = t.find((x) => x.total < lead.total);
     const leaders = t.filter((x) => x.total === lead.total).map((x) => x.name).join(" · ");
-    const last = S.active[S.active.length - 1];
+    const last = S.active.filter((x) => !x.early).pop(); // las jornadas adelantadas no cuentan como "en curso"
     const live = last && !last.complete ? last : null; // una jornada vieja con un partido reprogramado no cuenta
     const next = S.jornadas.find((x) => !x.started);
     let best = null;
@@ -281,7 +281,7 @@
       const d = new Date(data.updated);
       $("#updated").textContent = `Actualizado ${d.toLocaleString("es-ES", { dateStyle: "medium", timeStyle: "short" })}`;
       if (first) sel.splice(0, sel.length, ...S.table.slice(0, 3).map((t) => t.name));
-      const live = S.jornadas.filter((j) => j.started);
+      const live = S.jornadas.filter((j) => j.started && !j.early);
       const liveN = (live[live.length - 1] || S.jornadas[0]).n;
       // en la primera carga (o si se seguía la jornada en curso) se muestra la jornada en curso
       if (first || curJ === prevLive || !S.jornadas.some((j) => j.n === curJ)) curJ = liveN;

@@ -220,8 +220,8 @@
     setDirty(); renderMatches(); renderPreds();
   });
   $("#newJ").addEventListener("click", () => {
-    const n = Math.max(0, ...D.jornadas.map((j) => j.n)) + 1;
-    D.jornadas.push({ n, matches: Array.from({ length: 10 }, () => ({ home: "", away: "", result: null })), preds: {}, comodin: {} });
+    let n = 1; while (D.jornadas.some((j) => j.n === n)) n++; // primer número libre (puede haber una jornada adelantada)
+    D.jornadas.push({ n, matches: Array.from({ length: 10 }, () => ({ home: "", away: "", result: null })), preds: {}, comodin: {} }); D.jornadas.sort((a, b) => a.n - b.n);
     cur = n; setDirty(); renderAll();
   });
   $("#fAddP").addEventListener("submit", (e) => {

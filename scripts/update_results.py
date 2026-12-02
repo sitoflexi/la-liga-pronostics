@@ -110,6 +110,39 @@ def due(data, now=None):
     return None
 
 
+def chain_last(data):
+    """Última jornada de la serie seguida desde la primera (ignora jornadas adelantadas sueltas)."""
+    ns = {j["n"] for j in data["jornadas"]}
+    n = min(ns)
+    while n + 1 in ns:
+        n += 1
+    return next(j for j in data["jornadas"] if j["n"] == n)
+
+
+def merge_early(j, matches):
+    """Completa una jornada adelantada con el resto de partidos, sin perder pronósticos ni resultados."""
+    key = lambda m: (m["home"], m["away"])
+    old = j["matches"]
+    have = {key(m): m for m in old}
+    merged = [have.get(key(m), m) for m in matches]
+    seen = {key(m) for m in merged}
+    merged += [m for m in old if key(m) not in seen]  # por si la fuente no trae alguno
+    merged.sort(key=lambda m: m.get("date") or "")
+    pos = {key(m): i for i, m in enumerate(merged)}
+    for p, pr in list(j.get("preds", {}).items()):
+        new = [""] * len(merged)
+        for i, m in enumerate(old):
+            if i < len(pr):
+                new[pos[key(m)]] = pr[i]
+        j["preds"][p] = new
+    for p, c in list(j.get("comodin", {}).items()):
+        if c is not None and c < len(old):
+            j["comodin"][p] = pos[key(old[c])]
+    j["matches"] = merged
+    j.pop("adelantada", None)
+    return len(merged) - len(old)
+
+
 def main(path, only_if_due=False):
     data = json.load(open(path, encoding="utf-8"))
     if only_if_due:
@@ -153,8 +186,10 @@ def main(path, only_if_due=False):
             if e["date"] and m.get("date") != e["date"] and not m.get("result"):
                 m["date"] = e["date"]  # sigue los cambios de horario
 
-    # 2) Si en la última jornada ya no queda nada por jugar, crear la siguiente
-    last = max(data["jornadas"], key=lambda j: j["n"])
+    # 2) Si en la última jornada ya no queda nada por jugar, crear la siguiente.
+    #    "Última" es la última de la serie seguida (J1, J2, ...): una jornada adelantada (p. ej. J23 con
+    #    solo los partidos que se juegan antes) no cuenta; cuando le toca, se completa con el resto.
+    last = chain_last(data)
     if all(m.get("result") or m.get("status") in HALTED for m in last["matches"]):
         n = last["n"] + 1
         ev = events(n)
@@ -163,9 +198,14 @@ def main(path, only_if_due=False):
         if len(matches) < 10:
             print(f"  TheSportsDB solo da {len(matches)} partidos de la J{n}; uso openfootball")
             matches = openfootball_round(n)
-        if matches:
+        early = next((j for j in data["jornadas"] if j["n"] == n), None)
+        if matches and early:
+            added = merge_early(early, matches)
+            changes.append(f"J{n} completada ({added} partidos más)")
+        elif matches:
             data["jornadas"].append({"n": n, "matches": matches, "preds": {}, "comodin": {}})
             changes.append(f"Nueva jornada J{n} ({len(matches)} partidos)")
+        data["jornadas"].sort(key=lambda j: j["n"])
 
     if not changes:
         print("Sin cambios")
