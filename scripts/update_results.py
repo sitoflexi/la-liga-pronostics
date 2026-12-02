@@ -100,6 +100,9 @@ def due(data, now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     if now.hour in (6, 18):   # toda la hora: los cron de GitHub se retrasan
         return "pasada de mantenimiento"
+    last = chain_last(data)
+    if all(m.get("result") or m.get("status") in HALTED for m in last["matches"]):
+        return f"J{last['n']} terminada: toca crear la J{last['n'] + 1}"  # los cron a veces no caen a las 6/18
     for j in data["jornadas"]:
         for m in j["matches"]:
             if m.get("result") or m.get("status") in HALTED or not m.get("date"):
