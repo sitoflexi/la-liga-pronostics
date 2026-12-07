@@ -1,6 +1,6 @@
 {
  "season": "26/27 · 1a volta",
- "updated": "2026-12-07T01:12:23Z",
+ "updated": "2026-12-07T23:40:33Z",
  "updatedBy": "Bot de resultados",
  "players": [
   "ADRIÀ",
@@ -3907,6 +3907,73 @@
     "SITO": 4,
     "VEGA": 4
    }
+  },
+  {
+   "n": 16,
+   "matches": [
+    {
+     "home": "ELC",
+     "away": "SEV",
+     "result": null,
+     "date": "2026-12-11T20:00:00Z"
+    },
+    {
+     "home": "LEV",
+     "away": "ALA",
+     "result": null,
+     "date": "2026-12-12T13:00:00Z"
+    },
+    {
+     "home": "VIL",
+     "away": "RAY",
+     "result": null,
+     "date": "2026-12-12T15:15:00Z"
+    },
+    {
+     "home": "MAL",
+     "away": "FCB",
+     "result": null,
+     "date": "2026-12-12T17:30:00Z"
+    },
+    {
+     "home": "BET",
+     "away": "RAC",
+     "result": null,
+     "date": "2026-12-12T20:00:00Z"
+    },
+    {
+     "home": "ATM",
+     "away": "VAL",
+     "result": null,
+     "date": "2026-12-13T13:00:00Z"
+    },
+    {
+     "home": "DEP",
+     "away": "ATH",
+     "result": null,
+     "date": "2026-12-13T15:15:00Z"
+    },
+    {
+     "home": "RSO",
+     "away": "GET",
+     "result": null,
+     "date": "2026-12-13T17:30:00Z"
+    },
+    {
+     "home": "RMA",
+     "away": "OSA",
+     "result": null,
+     "date": "2026-12-13T20:00:00Z"
+    },
+    {
+     "home": "ESP",
+     "away": "CEL",
+     "result": null,
+     "date": "2026-12-14T20:00:00Z"
+    }
+   ],
+   "preds": {},
+   "comodin": {}
   },
   {
    "n": 23,
