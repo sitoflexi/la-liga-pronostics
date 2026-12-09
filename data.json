@@ -1742,9 +1742,8 @@
     {
      "home": "RAY",
      "away": "ATH",
-     "result": null,
-     "date": "2026-10-10T12:00:00Z",
-     "status": "suspendido"
+     "result": "0-5",
+     "date": "2026-10-10T12:00:00Z"
     },
     {
      "home": "ALA",
