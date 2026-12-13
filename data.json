@@ -1,7 +1,7 @@
 {
  "season": "26/27 · 1a volta",
- "updated": "2026-12-12T17:10:17Z",
- "updatedBy": "Admin",
+ "updated": "2026-12-13T01:04:13Z",
+ "updatedBy": "Bot de resultados",
  "players": [
   "ADRIÀ",
   "ALEIX",
@@ -3931,13 +3931,13 @@
     {
      "home": "MAL",
      "away": "FCB",
-     "result": null,
+     "result": "0-6",
      "date": "2026-12-12T17:30:00Z"
     },
     {
      "home": "BET",
      "away": "RAC",
-     "result": null,
+     "result": "1-1",
      "date": "2026-12-12T20:00:00Z"
     },
     {
