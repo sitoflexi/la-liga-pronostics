@@ -56,7 +56,7 @@ window.LIGA = (() => {
       return { n: j.n, j, early: !!j.adelantada, played, postponed, complete, started: played > 0, rows, max, winners, losers, firstDate: dates[0] || null };
     });
 
-    const active = js.filter((x) => x.started);
+    const active = js.filter((x) => x.started && !x.early); // una jornada adelantada se guarda pero no suma hasta que se completa
     const table = players.map((p) => {
       let total = 0, exact = 0, sgn = 0, miss = 0, won = 0, lost = 0, comPts = 0, comHits = 0, comN = 0;
       const cum = [];
