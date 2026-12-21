@@ -1,7 +1,7 @@
 {
  "season": "26/27 · 1a volta",
- "updated": "2026-12-21T22:20:11Z",
- "updatedBy": "Admin",
+ "updated": "2026-12-21T23:39:51Z",
+ "updatedBy": "Bot de resultados",
  "players": [
   "ADRIÀ",
   "ALEIX",
@@ -4460,6 +4460,73 @@
     "GELI": 3,
     "MINI": 3
    }
+  },
+  {
+   "n": 18,
+   "matches": [
+    {
+     "home": "RAY",
+     "away": "ATM",
+     "result": null,
+     "date": "2027-01-02T13:00:00Z"
+    },
+    {
+     "home": "LEV",
+     "away": "VAL",
+     "result": null,
+     "date": "2027-01-02T15:15:00Z"
+    },
+    {
+     "home": "RSO",
+     "away": "OSA",
+     "result": null,
+     "date": "2027-01-02T17:30:00Z"
+    },
+    {
+     "home": "ESP",
+     "away": "FCB",
+     "result": null,
+     "date": "2027-01-02T20:00:00Z"
+    },
+    {
+     "home": "VIL",
+     "away": "SEV",
+     "result": null,
+     "date": "2027-01-03T13:00:00Z"
+    },
+    {
+     "home": "RMA",
+     "away": "GET",
+     "result": null,
+     "date": "2027-01-03T15:15:00Z"
+    },
+    {
+     "home": "MAL",
+     "away": "ELC",
+     "result": null,
+     "date": "2027-01-03T17:30:00Z"
+    },
+    {
+     "home": "RAC",
+     "away": "ATH",
+     "result": null,
+     "date": "2027-01-03T17:30:00Z"
+    },
+    {
+     "home": "CEL",
+     "away": "DEP",
+     "result": null,
+     "date": "2027-01-03T20:00:00Z"
+    },
+    {
+     "home": "BET",
+     "away": "ALA",
+     "result": null,
+     "date": "2027-01-04T20:00:00Z"
+    }
+   ],
+   "preds": {},
+   "comodin": {}
   },
   {
    "n": 23,
